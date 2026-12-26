@@ -1,0 +1,718 @@
+/* ==========================================================================
+   InkEndfield base layer: theme switcher, size badges, eye-care dark mode, compact card scale.
+   Latency panel, world map and the ink mode live in lumina-ink.css.
+   ========================================================================== */
+
+/* Top clearance so fixed switcher / topbar never overlaps page content */
+body {
+  padding-top: 48px !important;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+/* Hide 水墨风Endfield empty "未配置首页 Ping" placeholder once our TCPPing panel is active */
+.server-card[data-le-tcpping="ready"] .server-health-grid:has(.server-health-empty),
+.compact-node-card[data-le-tcpping="ready"] .compact-node-bottom[data-ping-state="pending"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Endfield-only containers are hidden in Light & Eye-Care Dark modes
+   ========================================================================== */
+.le-ef-backdrop,
+.le-ef-topbar,
+.le-ef-hero-wrap,
+.le-ef-footer {
+  display: none;
+}
+
+/* ==========================================================================
+   Unified Top-Right Background & Theme Switcher
+   ========================================================================== */
+.le-bg-switcher {
+  position: fixed;
+  top: 10px;
+  right: 16px;
+  z-index: 320;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, border-radius 0.22s ease;
+}
+
+.le-bg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+.le-bg-btn:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.le-bg-btn:active {
+  transform: scale(0.97);
+}
+
+.le-bg-btn.is-active {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+}
+
+.le-bg-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .le-bg-switcher {
+    top: 7px;
+    right: 10px;
+    padding: 3px;
+  }
+  .le-bg-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11px;
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   Inline CPU / Memory / Disk (used/total) Size Badges
+   ========================================================================== */
+.le-metric-size {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-numeric, "Inter Variable", ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #64748b;
+  margin-left: 1px;
+}
+
+/* Standard Server Card: place (used/total) inline beside label & hide duplicate row below */
+.server-card[data-le-metrics="ready"] .server-metric-grid {
+  gap: 12px 18px;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item {
+  gap: 6px;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-detail {
+  display: none !important;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item > div:first-child {
+  gap: 6px !important;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item > div:first-child > div:first-child {
+  flex: 1 1 auto !important;
+  flex-shrink: 1 !important;
+  min-width: 0 !important;
+  gap: 4px !important;
+  overflow: hidden;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item > div:first-child > div:first-child > span:not(.le-metric-size) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item > div:first-child > div:last-child {
+  flex-shrink: 0;
+}
+
+/* Compact Card (Mobile default & Compact desktop view) */
+.compact-node-card[data-le-metrics="ready"] .compact-node-gauge-head {
+  gap: 4px;
+}
+
+.compact-node-card[data-le-metrics="ready"] .compact-node-gauge-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.compact-node-card[data-le-metrics="ready"] .compact-node-gauge-label > svg,
+.compact-node-card[data-le-metrics="ready"] .compact-node-gauge-label > span:not(.le-metric-size) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.compact-node-card[data-le-metrics="ready"] .compact-node-gauge strong {
+  flex-shrink: 0;
+}
+
+.le-metric-size--compact {
+  font-size: 10px;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 440px) {
+  .compact-node-card[data-le-metrics="ready"] .compact-node-vitals {
+    gap: 9px 10px;
+  }
+  .compact-node-card[data-le-metrics="ready"] .compact-node-gauge strong {
+    font-size: 12.5px;
+  }
+  .le-metric-size--compact {
+    font-size: 9.5px;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Mini Card */
+.mini-node-card[data-le-metrics="ready"] .mini-metric-head {
+  gap: 4px;
+}
+
+.mini-node-card[data-le-metrics="ready"] .mini-metric-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.mini-node-card[data-le-metrics="ready"] .mini-metric-label > svg {
+  flex-shrink: 0;
+}
+
+.mini-node-card[data-le-metrics="ready"] .mini-metric-value {
+  flex-shrink: 0;
+}
+
+.le-metric-size--mini {
+  font-size: 9.5px;
+  letter-spacing: -0.025em;
+}
+
+/* List / Table View */
+.node-list-row[data-le-metrics="ready"] .node-list-gauge {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1px 4px;
+}
+
+.node-list-row[data-le-metrics="ready"] .node-list-gauge-value {
+  order: 0;
+  line-height: 1.15;
+}
+
+.node-list-row[data-le-metrics="ready"] .le-metric-size--list {
+  order: 1;
+  font-size: 10px;
+  line-height: 1.15;
+  margin-left: 0;
+}
+
+.node-list-row[data-le-metrics="ready"] .node-list-gauge-track {
+  order: 2;
+  flex-basis: 100%;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   MODE 2: 护眼深色 (Eye-care Dark Mode)
+   Warm low-glare charcoal canvas, reduced blue light, gentle contrast
+   ========================================================================== */
+html[data-le-bg="eyecare"] {
+  --bg-0: #15181c !important;
+  --surface: #1d2127 !important;
+  --surface-a: #1d2127 !important;
+  --surface-elev: #232830 !important;
+  --surface-elev-a: #232830 !important;
+  --surface-sunken: #13161a !important;
+  --border: #2c323b !important;
+  --border-subtle: rgba(48, 55, 66, 0.72) !important;
+  --border-strong: #464f5c !important;
+  --hairline: rgba(48, 55, 66, 0.65) !important;
+  --text-primary: #d5d9e0 !important;
+  --text-secondary: #a2aab6 !important;
+  --text-tertiary: #798391 !important;
+  --text-on-strong: #13161a !important;
+  --fill-secondary: rgba(130, 142, 158, 0.16) !important;
+  --fill-tertiary: rgba(130, 142, 158, 0.1) !important;
+  --hover-bg: #272d36 !important;
+  --hover-bg-a: #272d36 !important;
+  --progress-bg: #2a3039 !important;
+  --accent-500: #6ba3e6 !important;
+  --accent-strong: #5893db !important;
+  --status-success: #62b882 !important;
+  --status-warning: #d8ae58 !important;
+  --status-error: #e0766e !important;
+  background-color: #15181c !important;
+  background-image: none !important;
+}
+
+html[data-le-bg="eyecare"] body {
+  background-color: #15181c !important;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(107, 163, 230, 0.06), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 95%, rgba(98, 184, 130, 0.045), transparent 70%) !important;
+  background-attachment: fixed !important;
+}
+
+html[data-le-bg="eyecare"] .le-bg-switcher {
+  background: rgba(29, 33, 39, 0.88);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+}
+
+html[data-le-bg="eyecare"] .le-bg-btn {
+  color: #9ba4b2;
+}
+
+html[data-le-bg="eyecare"] .le-bg-btn:hover {
+  color: #e2e6ec;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+html[data-le-bg="eyecare"] .le-bg-btn.is-active {
+  background: #2f3845;
+  color: #e5ebf3;
+  box-shadow: inset 0 0 0 1px rgba(107, 163, 230, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+html[data-le-bg="eyecare"] .server-card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+html[data-le-bg="eyecare"] .le-metric-size {
+  color: #8e98a8;
+}
+
+/* ==========================================================================
+   4. Compact Card Scale (-10% across Large / Compact / Mini / Overview cards, all modes)
+   ========================================================================== */
+
+/* Card grids: -10% minimum column width & spacing */
+.home-dashboard .grid:has(> .min-w-0 > .server-card) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 324px), 1fr)) !important;
+  gap: 14px !important;
+}
+
+@media (min-width: 1280px) {
+  .home-dashboard .grid:has(> .min-w-0 > .server-card) {
+    gap: 18px !important;
+  }
+}
+
+.home-dashboard .grid:has(> .min-w-0 > .compact-node-card) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 306px), 1fr)) !important;
+  gap: 11px !important;
+}
+
+@media (min-width: 1280px) {
+  .home-dashboard .grid:has(> .min-w-0 > .compact-node-card) {
+    gap: 14px !important;
+  }
+}
+
+.home-dashboard .node-grid-mini {
+  --mini-card-min-width: 234px !important;
+  gap: 11px !important;
+  grid-template-columns: repeat(6, minmax(234px, 1fr)) !important;
+}
+
+@media (max-width: 1560px) {
+  .home-dashboard .node-grid-mini {
+    grid-template-columns: repeat(5, minmax(234px, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1300px) {
+  .home-dashboard .node-grid-mini {
+    grid-template-columns: repeat(4, minmax(234px, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1035px) {
+  .home-dashboard .node-grid-mini {
+    grid-template-columns: repeat(3, minmax(234px, 1fr)) !important;
+  }
+}
+
+@media (max-width: 775px) {
+  .home-dashboard .node-grid-mini {
+    grid-template-columns: repeat(2, minmax(234px, 1fr)) !important;
+  }
+}
+
+@media (max-width: 522px) {
+  .home-dashboard .node-grid-mini {
+    grid-template-columns: minmax(min(100%, 234px), 1fr) !important;
+  }
+}
+
+/* Top Overview Cards (-10%) */
+.home-overview {
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.overview-card {
+  min-height: 100px;
+  padding: 12px 14px;
+  gap: 8px;
+}
+
+.overview-card-label {
+  font-size: 10px;
+}
+
+.overview-card-value {
+  font-size: 25px;
+}
+
+.overview-card[data-metric="online"] .overview-card-value {
+  font-size: 21.5px;
+}
+
+.overview-card-unit {
+  font-size: 11.5px;
+}
+
+.overview-card-sub,
+.overview-card-rating {
+  font-size: 11px;
+}
+
+.overview-card-caption {
+  font-size: 10px;
+}
+
+@media (max-width: 680px) {
+  .home-overview {
+    gap: 9px;
+  }
+  .overview-card {
+    min-height: 90px;
+    padding: 10px 11px;
+    gap: 7px;
+  }
+  .overview-card-value {
+    font-size: 21.5px;
+  }
+  .overview-card[data-metric="online"] .overview-card-value {
+    font-size: 19px;
+  }
+}
+
+/* Standard Large Server Card (-10%) */
+.server-card {
+  contain-intrinsic-size: auto 394px;
+}
+
+.server-card-content {
+  padding: 15px 13px 13px;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .server-card-content {
+    padding: 14px;
+  }
+}
+
+.server-card-header {
+  gap: 10px;
+}
+
+.server-card-title-block {
+  gap: 5px;
+}
+
+.server-card-title-row {
+  gap: 7px;
+}
+
+.server-card-title-link {
+  font-size: 14.5px;
+}
+
+.server-card-detail-link {
+  width: 27px;
+  height: 27px;
+}
+
+.server-card-detail-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+.server-card-subtitle {
+  min-height: 20px;
+  padding: 0.22rem 0.5rem;
+  font-size: 10px;
+}
+
+.server-card .ip-stack-badge {
+  height: 20px;
+  padding: 0 0.44rem;
+  font-size: 9.5px;
+}
+
+.server-card-stack > .card-metric-section + .card-metric-section {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.server-card .server-metric-grid,
+.server-card[data-le-metrics="ready"] .server-metric-grid {
+  gap: 10px 10px;
+}
+
+.server-card .server-metric-grid .metric-item,
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item {
+  gap: 5px;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item > div:first-child {
+  gap: 3px !important;
+}
+
+.server-card[data-le-metrics="ready"] .server-metric-grid .metric-item > div:first-child > div:first-child {
+  gap: 2px !important;
+}
+
+.server-card .server-metric-grid .metric-item > div:first-child > div:first-child svg {
+  width: 11px;
+  height: 11px;
+}
+
+.server-card .server-metric-grid .metric-item > div:first-child > div:first-child > span:not(.le-metric-size) {
+  font-size: 10px;
+}
+
+.server-card .server-metric-grid .metric-item > div:first-child > div:last-child {
+  font-size: 11.5px;
+  letter-spacing: -0.02em;
+}
+
+.server-card .server-metric-grid .metric-item > div:first-child > div:last-child > span:last-child {
+  font-size: 9.5px;
+}
+
+.le-metric-size {
+  font-size: 9.5px;
+}
+
+.le-metric-size--server {
+  font-size: 9px;
+  letter-spacing: -0.03em;
+  margin-left: 0;
+}
+
+.server-card .metric-track,
+.server-card .metric-track-canvas {
+  height: 7px;
+}
+
+.server-card .server-traffic-section {
+  gap: 16px;
+}
+
+.server-card .traffic-stat {
+  gap: 5.5px;
+}
+
+.server-card .traffic-stat-head,
+.server-card .traffic-stat-foot,
+.server-card .server-card-meta {
+  gap: 8px;
+}
+
+.server-card .traffic-stat-label,
+.server-card .server-card-meta-label {
+  font-size: 10px;
+  gap: 5px;
+}
+
+.server-card .traffic-stat-value {
+  font-size: 18px;
+}
+
+.server-card .traffic-stat-unit,
+.server-card .server-card-meta-unit {
+  font-size: 10px;
+}
+
+.server-card .traffic-stat-live {
+  font-size: 9.5px;
+  gap: 5px;
+}
+
+.server-card .traffic-stat-foot {
+  font-size: 11px;
+}
+
+.server-card .traffic-quota {
+  gap: 5.5px;
+}
+
+.server-card .traffic-quota-head {
+  gap: 8px;
+}
+
+.server-card .traffic-quota-label,
+.server-card .traffic-quota-remain,
+.server-card .traffic-quota-reset,
+.server-card .traffic-quota-usage {
+  font-size: 10px;
+}
+
+.server-card .traffic-quota-track {
+  height: 7px;
+}
+
+.server-card-footer {
+  padding-top: 10px;
+  gap: 8px;
+}
+
+.server-card-meta-grid {
+  gap: 16px;
+}
+
+.server-card-meta-value {
+  font-size: 13.5px;
+}
+
+.server-card .dstatus-tag-chip,
+.server-card .dstatus-price-chip {
+  padding: 0.32rem 0.56rem;
+  font-size: 10px;
+}
+
+/* Compact Card (Compact Desktop & Mobile Default, -10%) */
+.compact-node-card {
+  contain-intrinsic-size: auto 256px;
+  padding: 12px;
+  gap: 8px;
+}
+
+.compact-node-header {
+  min-height: 27px;
+  gap: 8px;
+}
+
+.compact-node-title {
+  font-size: 13.5px;
+}
+
+.compact-node-detail-link {
+  width: 27px;
+  height: 27px;
+}
+
+.compact-node-vitals {
+  padding-top: 8px;
+  gap: 8px 13px;
+}
+
+.compact-node-gauge {
+  gap: 4px;
+}
+
+.compact-node-gauge-label {
+  font-size: 10px;
+}
+
+.compact-node-gauge strong {
+  font-size: 12px;
+}
+
+.le-metric-size--compact {
+  font-size: 9px;
+}
+
+.compact-node-gauge-track {
+  height: 6px;
+}
+
+.compact-node-info-tile {
+  min-height: 46px;
+}
+
+.compact-node-traffic,
+.compact-node-bottom {
+  padding-top: 8px;
+}
+
+@media (max-width: 390px) {
+  .compact-node-card {
+    padding: 10px;
+  }
+  .compact-node-info-tile {
+    min-height: 43px;
+  }
+}
+
+/* Mini Card (-10%) */
+.mini-node-card {
+  contain-intrinsic-size: auto 205px;
+  padding: 11px;
+  gap: 7px;
+}
+
+.mini-node-title {
+  font-size: 13px;
+}
+
+.mini-node-vitals,
+.mini-node-flow,
+.mini-node-health {
+  padding-top: 7px;
+  gap: 7px 10px;
+}
+
+.mini-node-flow-row {
+  font-size: 11px;
+}
+
+.mini-node-flow-row strong {
+  font-size: 11.5px;
+}
+
+.mini-node-health-value {
+  font-size: 12px;
+}
+
+.le-metric-size--mini {
+  font-size: 8.8px;
+}

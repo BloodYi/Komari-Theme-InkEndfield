@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="ef-grid-sm" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#161616" stroke-width="0.6" stroke-opacity="0.045"/>
+    </pattern>
+    <pattern id="ef-grid-lg" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="url(#ef-grid-sm)"/>
+      <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#161616" stroke-width="0.9" stroke-opacity="0.075"/>
+      <path d="M -5 0 H 5 M 0 -5 V 5" fill="none" stroke="#161616" stroke-width="1" stroke-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <!-- Precision architectural grid -->
+  <rect width="1920" height="1080" fill="url(#ef-grid-lg)"/>
+
+  <!-- Talos-II Topographic Contour Lines (Top-Left Ridge) -->
+  <g fill="none" stroke="#161616" stroke-linecap="round">
+    <path d="M -90 210 C 120 135, 310 265, 510 190 C 690 120, 820 40, 990 -20" stroke-width="1.1" stroke-opacity="0.09"/>
+    <path d="M -90 265 C 145 190, 345 315, 555 235 C 740 165, 890 85, 1070 10" stroke-width="0.95" stroke-opacity="0.075"/>
+    <path d="M -90 325 C 175 250, 390 370, 610 285 C 800 210, 965 130, 1165 40" stroke-width="0.85" stroke-opacity="0.06"/>
+    <path d="M -90 390 C 210 315, 445 430, 675 340 C 865 265, 1055 180, 1275 80" stroke-width="0.75" stroke-opacity="0.045"/>
+  </g>
+
+  <!-- Talos-II Topographic Contour Lines (Bottom-Right Valley) -->
+  <g fill="none" stroke="#161616" stroke-linecap="round">
+    <path d="M 1180 1110 C 1320 960, 1510 920, 1660 800 C 1790 695, 1875 615, 1980 560" stroke-width="1.1" stroke-opacity="0.09"/>
+    <path d="M 1060 1110 C 1230 930, 1450 885, 1615 755 C 1755 645, 1855 555, 1980 495" stroke-width="0.95" stroke-opacity="0.075"/>
+    <path d="M 940 1110 C 1140 905, 1390 850, 1575 710 C 1720 600, 1835 495, 1980 430" stroke-width="0.8" stroke-opacity="0.055"/>
+  </g>
+
+  <!-- Orbital Arc & Geometric Drafting Rings -->
+  <g fill="none" stroke="#161616">
+    <circle cx="1520" cy="360" r="460" stroke-width="0.9" stroke-opacity="0.07" stroke-dasharray="10 8"/>
+    <circle cx="1520" cy="360" r="330" stroke-width="0.8" stroke-opacity="0.055"/>
+    <line x1="1200" y1="360" x2="1840" y2="360" stroke-width="0.7" stroke-opacity="0.06"/>
+    <line x1="1520" y1="60" x2="1520" y2="660" stroke-width="0.7" stroke-opacity="0.06"/>
+  </g>
+
+  <!-- Subtle Signal-Yellow Technical Calibration Ticks -->
+  <g fill="#FFFA00" opacity="0.65">
+    <rect x="44" y="128" width="24" height="4"/>
+    <rect x="44" y="138" width="10" height="3"/>
+    <rect x="1848" y="968" width="28" height="4"/>
+  </g>
+
+  <!-- Minimal Industrial Sector Coordinates -->
+  <g fill="#161616" fill-opacity="0.16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4">
+    <text x="44" y="160">TALOS-II // PROTOCOL GRID</text>
+    <text x="44" y="1044">ENDFIELD INDUSTRIES · PROTOCOL TELEMETRY GRID</text>
+    <text x="1670" y="1044">34.28°N · 118.42°E</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <!-- Wuling City (武陵城) Neo-Chinese Celadon Lattice & Xiranite Water Contour Frame -->
+  <g fill="none" stroke="#0f766e" stroke-linecap="square">
+    <!-- Top-Left Neo-Chinese Geometric Cloud-Fret (回纹) Corner Bracket -->
+    <path d="M 30 144 V 104 H 82 V 120 H 62 V 112 H 44 V 132 H 58" stroke-width="1.5" stroke-opacity="0.42"/>
+    <!-- Top-Right Corner Bracket -->
+    <path d="M 1890 144 V 104 H 1838 V 120 H 1858 V 112 H 1876 V 132 H 1862" stroke-width="1.5" stroke-opacity="0.42"/>
+    <!-- Bottom-Left Corner Bracket -->
+    <path d="M 30 946 V 986 H 82 V 970 H 62 V 978 H 44 V 958 H 58" stroke-width="1.5" stroke-opacity="0.42"/>
+    <!-- Bottom-Right Corner Bracket -->
+    <path d="M 1890 946 V 986 H 1838 V 970 H 1858 V 978 H 1876 V 958 H 1862" stroke-width="1.5" stroke-opacity="0.42"/>
+  </g>
+
+  <!-- Subtle Xiranite Flowing Water / Misty Ridge Curves (Lower Flanks Only) -->
+  <g fill="none" stroke="#0d9488" stroke-linecap="round">
+    <path d="M -40 870 C 90 830, 190 910, 320 860 C 410 825, 470 790, 560 770" stroke-width="1.2" stroke-opacity="0.2"/>
+    <path d="M -40 905 C 105 865, 215 945, 355 890 C 445 855, 510 820, 600 800" stroke-width="0.9" stroke-opacity="0.14"/>
+    <path d="M 1420 820 C 1540 785, 1660 855, 1790 815 C 1855 795, 1900 775, 1960 760" stroke-width="1.1" stroke-opacity="0.18"/>
+  </g>
+
+  <!-- Celadon-Jade & Gold Seal Accent Bars -->
+  <g>
+    <rect x="30" y="156" width="24" height="4" fill="#14b8a6" opacity="0.9"/>
+    <rect x="58" y="156" width="8" height="4" fill="#FFFA00" opacity="0.92"/>
+    <rect x="1866" y="156" width="24" height="4" fill="#14b8a6" opacity="0.9"/>
+    <rect x="1854" y="156" width="8" height="4" fill="#FFFA00" opacity="0.92"/>
+  </g>
+
+  <!-- Wuling City Coordinates & Hongshan Sector Telemetry -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="2">
+    <text x="30" y="178" fill="#ffffff" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.84" paint-order="stroke">WULING // 武陵城</text>
+    <text x="30" y="178" fill="#0f514c" fill-opacity="0.86">WULING // 武陵城</text>
+    <text x="30" y="1028" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-opacity="0.8" paint-order="stroke">HONGSHAN // 武陵科学发展区</text>
+    <text x="30" y="1028" fill="#0f514c" fill-opacity="0.76">HONGSHAN // 武陵科学发展区</text>
+  </g>
+</svg>

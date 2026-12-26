@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="keywords"
+      content="水墨风Endfield, server monitor, real-time server status, server performance dashboard, monitoring tool" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="水墨风Endfield" />
+    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.ico" />
+    <meta property="og:title" content="水墨风Endfield" />
+    <meta property="og:description" content="A Komari monitor theme." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="水墨风Endfield" />
+    <meta name="twitter:description" content="A Komari monitor theme." />
+    <title>水墨风Endfield</title>
+    <meta name="description" content="A Komari monitor theme with multi-region TCPPing, eye-care dark & Arknights: Endfield modes." />
+    <script>
+      (() => {
+        const validBg = new Set(["light", "eyecare", "endfield"]);
+        const validOps = new Set(["rossi", "zhuangfy", "jsspsi", "perlica", "laevatain", "yvonne", "chen", "gilberta", "endmin"]);
+        const validScenes = new Set(["valley", "wuling", "paper"]);
+        let leBg = "endfield";
+        let efOp = "rossi";
+        let efScene = "valley";
+        let hero = location.pathname === "/" || location.pathname === "/index.html" ? "open" : "none";
+        try {
+          if (hero === "open" && localStorage.getItem("le:ef-hero-collapsed") === "1") hero = "slim";
+          const saved = localStorage.getItem("le:bg-mode");
+          if (saved && validBg.has(saved)) leBg = saved;
+          const savedOp = localStorage.getItem("le:ef-op-v3");
+          if (savedOp && validOps.has(savedOp)) efOp = savedOp;
+          const savedScene = localStorage.getItem("le:ef-scene");
+          if (savedScene && validScenes.has(savedScene)) efScene = savedScene;
+        } catch {}
+        const resolved = leBg === "eyecare" ? "dark" : "light";
+        document.documentElement.dataset.leBg = leBg;
+        document.documentElement.dataset.efOp = efOp;
+        document.documentElement.dataset.efScene = efScene;
+        document.documentElement.dataset.leHero = hero;
+        document.documentElement.dataset.appearance = resolved;
+        document.documentElement.style.colorScheme = resolved;
+        try {
+          localStorage.setItem("appearance", JSON.stringify(resolved));
+        } catch {}
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.content = leBg === "endfield" ? "#f6f2e9" : leBg === "eyecare" ? "#15181c" : "#F5F5F7";
+        }
+      })();
+    </script>
+    <script>
+      // Continents, shared by the page's own group filter (through __LE_NODES__) and by the map.
+      (() => {
+        const CONTINENTS = {
+          亚洲: "CN HK MO TW JP KR KP MN SG MY TH VN PH ID MM KH LA BN TL IN BD PK LK NP BT MV KZ UZ KG TJ TM AF AE SA QA KW OM BH YE IL PS JO LB SY IQ IR TR GE AM AZ",
+          北美: "US CA MX GL PR PA CR GT HN NI SV BZ CU DO HT JM BS BB TT BM KY VG VI",
+          欧洲: "GB FR DE NL BE LU CH AT IE IT ES PT GR SE NO DK FI IS RU UA BY MD PL CZ SK HU RO BG HR SI RS BA ME AL MK LT LV EE MT MC LI AD SM VA CY XK GG JE IM GI FO EU",
+          非洲: "ZA EG NG KE MA DZ TN LY ET GH MU SC TZ UG RW SN CI CM AO MZ ZM ZW BW NA MG SD CD RE",
+          南美: "BR AR CL CO PE VE EC UY PY BO GY SR",
+          大洋洲: "AU NZ GU FJ PG NC PF MP WS TO VU SB PW AQ",
+        };
+        const byCode = {};
+        for (const [name, codes] of Object.entries(CONTINENTS)) codes.split(" ").forEach((c) => (byCode[c] = name));
+        // "🇨🇦" or "CA" -> "CA"
+        const codeOf = (raw) => {
+          const s = String(raw || "").trim();
+          const cps = Array.from(s, (ch) => ch.codePointAt(0) - 0x1f1e6);
+          if (cps.length >= 2 && cps.slice(0, 2).every((c) => c >= 0 && c < 26)) return String.fromCharCode(65 + cps[0], 65 + cps[1]);
+          return /^[a-z]{2}$/i.test(s) ? s.toUpperCase().replace("UK", "GB") : "";
+        };
+        const continentOf = (code) => byCode[code] || "";
+        // "$CAD" is not a form the bundle can convert, so such a node would count as unpriced.
+        const currencyOf = (raw) => {
+          const iso = (/^[$＄]\s*([A-Z]{3})$/i.exec(String(raw || "").trim()) || [])[1];
+          return !iso ? raw : iso.toUpperCase() === "CAD" ? "C$" : iso.toUpperCase();
+        };
+        window.__LE_GEO__ = { order: Object.keys(CONTINENTS), codeOf, continentOf };
+        window.__LE_NODES__ = (list) => {
+          const own = list.some((n) => String(n.group || "").trim()); // groups set in the admin panel win
+          return list.map((n) => ({ ...n, group: own ? n.group : continentOf(codeOf(n.region)), currency: currencyOf(n.currency) }));
+        };
+      })();
+    </script>
+    <!-- This chunk is patched but keeps its name, so it is loaded under a version. The inert link stops the bundle from also preloading the bare address. -->
+    <link rel="x-mapped" href="/assets/themeSettings-DEDK4SeO.js">
+    <script type="importmap">{ "imports": { "/assets/themeSettings-DEDK4SeO.js": "/assets/themeSettings-DEDK4SeO.js?v=4.1.1" } }</script>
+    <script type="module" crossorigin src="/assets/index-3FcblgY3.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Cyuzqnbw.js">
+    <link rel="modulepreload" crossorigin href="/assets/charts-lRTmaCY8.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-B6sZ2b7g.js">
+    <link rel="modulepreload" crossorigin href="/assets/query-D3o3BLLG.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-KuP1sHHk.js">
+    <link rel="modulepreload" crossorigin href="/assets/validation-FdTlrw-l.js">
+    <link rel="modulepreload" crossorigin href="/assets/mediaQuery-DBymcCAZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/themeSettings-DEDK4SeO.js?v=4.1.1">
+    <link rel="stylesheet" crossorigin href="/assets/charts-CnsZ1jie.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-gv-t5Qmf.css">
+    <link rel="stylesheet" href="/assets/lumina-endfield.css?v=4.0">
+    <link rel="stylesheet" href="/assets/lumina-ink.css?v=4.1">
+    <script defer src="/assets/lumina-endfield.js?v=4.1"></script>
+    <script defer src="/assets/lumina-map.js?v=4.1"></script>
+  </head>
+  <body>
+    <div id="root" class="relative z-30"></div>
+  </body>
+</html>
